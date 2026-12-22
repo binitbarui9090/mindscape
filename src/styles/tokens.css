@@ -1,0 +1,43 @@
+@import '@fontsource-variable/inter/wght.css';
+
+/* MINDSCAPE · system design language: quiet neutrals, one blue accent, generous space, glass icons. */
+:root {
+  --paper: #fbfbfd; --ink: #1d1d1f; --iris: #0071e3; --lilac: #e8f1fd; --paper-2: #f5f5f7;
+  --bg: var(--paper); --bg-2: var(--paper-2); --surface: #ffffff; --raised: #ffffff; --raised-2: #f5f5f7;
+  --line: rgba(0,0,0,.08); --line-2: rgba(0,0,0,.18);
+  --text: #1d1d1f; --text-2: #424245; --text-3: #6e6e73;
+  --gold: #0066cc; --gold-2: #004fa3; --blue: #0066cc; --violet: #5e5ce6; --ok: #1b7f3c; --bad: #d70015;
+  --focus: #0071e3; --btn: #0066cc;
+  --chip-fg: 30%; --chip-bg: 92%;
+  --nav-bg: rgba(251,251,253,.8);
+  /* type */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Inter Variable", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Inter Variable", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-hand: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --t-xs: .8125rem; --t-sm: .9375rem; --t-md: 1.0625rem; --t-lg: 1.3125rem; --t-xl: 1.75rem;
+  --t-2xl: clamp(2rem, 1.3rem + 3vw, 3.5rem); --t-3xl: clamp(2.8rem, 1.2rem + 6.4vw, 6rem);
+  /* space (4px base) */
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 5rem; --s9: 7.5rem;
+  /* shape */
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-hand: 22px;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px -12px rgba(0,0,0,.12);
+  --shadow-2: 0 2px 6px rgba(0,0,0,.06), 0 30px 70px -24px rgba(0,0,0,.28);
+  --grain: none;
+  /* motion */
+  --ease: cubic-bezier(.22,1,.36,1); --dur-1: 140ms; --dur-2: 280ms; --dur-3: 560ms;
+  --measure: 66ch; --nav-h: 52px; --tab-h: 62px;
+}
+:root[data-theme="dark"], .night {
+  --paper: #000000; --ink: #f5f5f7; --iris: #2997ff; --lilac: #14263f; --paper-2: #1c1c1e;
+  --bg: #000; --bg-2: #0b0b0c; --surface: #1c1c1e; --raised: #1c1c1e; --raised-2: #2c2c2e;
+  --line: rgba(255,255,255,.12); --line-2: rgba(255,255,255,.26);
+  --text: #f5f5f7; --text-2: #d2d2d7; --text-3: #a1a1a6;
+  --gold: #2997ff; --gold-2: #64b5ff; --blue: #64b5ff; --violet: #8e8cff; --ok: #32d74b; --bad: #ff6961;
+  --focus: #64b5ff; --btn: #0a6fdc; --chip-fg: 90%; --chip-bg: 20%;
+  --nav-bg: rgba(0,0,0,.72);
+  --shadow-1: 0 0 0 1px rgba(255,255,255,.06), 0 10px 30px -12px rgba(0,0,0,.8);
+  --shadow-2: 0 0 0 1px rgba(255,255,255,.08), 0 30px 70px -24px rgba(0,0,0,.9);
+  color-scheme: dark;
+}
+.night { color: var(--text); }

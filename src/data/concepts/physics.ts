@@ -1,0 +1,126 @@
+import { defineConcept as d, q } from '../helpers'
+
+export const physics = [
+  d({
+    id: 'quantum-mechanics', title: 'Quantum Mechanics', category: 'physics', subcategory: 'Quantum mechanics',
+    intro: 'The theory of how matter and light behave at the smallest scales, where energy comes in packets and certainty gives way to probability.',
+    eli5: 'Really tiny things, like atoms and light, do not move like balls. They act a bit like waves and a bit like particles, and we can only say how likely they are to be somewhere, not exactly where they are.',
+    understanding: [
+      ['Quanta', 'Energy is exchanged in discrete amounts called quanta. Max Planck introduced this idea in 1900 to explain the glow of hot objects, and Einstein used it in 1905 to explain the photoelectric effect.'],
+      ['The wave function', 'A system is described by a wave function. Its square gives the probability of finding the system in a given state when you measure it. Between measurements, the wave function evolves smoothly according to the Schrödinger equation.'],
+      ['Uncertainty', 'Some pairs of properties, such as position and momentum, cannot both be sharply defined at once. This is not a flaw in our instruments. It is built into the mathematics of the theory (Heisenberg uncertainty principle).'],
+    ],
+    deepDive: [
+      ['Superposition and measurement', 'A quantum state can be a combination of several possibilities. Measurement yields one outcome with probabilities fixed by the state. What "really" happens during measurement is still debated: the Copenhagen, many-worlds and pilot-wave interpretations make the same predictions but tell different stories.'],
+      ['Entanglement', 'Two systems can share a joint state that cannot be described as two independent states. Measured correlations between entangled particles violate Bell inequalities, which rules out local hidden-variable explanations. Entanglement cannot be used to send information faster than light.'],
+    ],
+    why: 'Quantum mechanics underpins chemistry, semiconductors, lasers, MRI scanners and atomic clocks. It is also the basis of emerging quantum computing and quantum cryptography.',
+    history: [[1900, 'Max Planck proposes energy quanta to explain black-body radiation.'], [1905, 'Einstein explains the photoelectric effect using light quanta.'], [1925, 'Heisenberg formulates matrix mechanics.'], [1926, 'Schrödinger publishes his wave equation.'], [1964, 'John Bell derives his inequality, making entanglement experimentally testable.']],
+    contributors: [['Max Planck', 'Introduced the quantum of action', '1858–1947'], ['Werner Heisenberg', 'Matrix mechanics, uncertainty principle', '1901–1976'], ['Erwin Schrödinger', 'Wave equation', '1887–1961'], ['Niels Bohr', 'Atomic model, complementarity', '1885–1962']],
+    facts: ['Quantum theory is among the most precisely tested theories in science; some predictions agree with experiment to better than one part in a trillion.', 'Einstein received his Nobel Prize for the photoelectric effect, not for relativity.', 'The transistor in every phone relies on quantum behaviour of electrons in solids.'],
+    related: [['general-relativity', 'The other pillar of modern physics; the two have not yet been unified'], ['hawking-radiation', 'Applies quantum theory to the neighbourhood of a black hole'], ['entropy', 'Statistical mechanics connects microscopic states to heat'], ['electromagnetism', 'Quantum electrodynamics is its quantum form']],
+    questions: (id) => [
+      q.mcq(id, 1, 'Who introduced the idea of energy quanta in 1900?', ['Albert Einstein', 'Max Planck', 'Niels Bohr', 'Isaac Newton'], 1, 'Planck proposed quantised energy to explain black-body radiation. Einstein extended it to light in 1905.'),
+      q.tf(id, 2, 'The uncertainty principle exists only because our measuring instruments are imperfect.', false, 'It is a fundamental feature of quantum theory, not a limit of instrument quality.', 2),
+      q.mcq(id, 3, 'What does the square of the wave function give?', ['The particle\'s mass', 'The probability of finding the system in a state', 'The particle\'s speed', 'The total energy'], 1, 'The Born rule links the squared wave function to measurement probabilities.', 2),
+      q.tf(id, 4, 'Entanglement lets you send messages faster than light.', false, 'Outcomes are random locally; correlations only show up when results are compared, so no usable signal is sent.', 3),
+    ],
+  }),
+  d({
+    id: 'general-relativity', title: 'General Relativity', category: 'physics', subcategory: 'Relativity', wiki: 'General relativity',
+    intro: 'Einstein\'s 1915 theory that gravity is not a force pulling things together but the curvature of spacetime caused by mass and energy.',
+    eli5: 'Imagine a stretchy trampoline. A heavy ball makes a dip, and marbles roll toward it. Heavy things like the Sun dent space and time in the same way, and planets follow the dent.',
+    understanding: [
+      ['Equivalence principle', 'Being in free fall feels the same as floating in empty space, and standing on Earth feels the same as accelerating upward. Einstein took this equivalence of gravity and acceleration as his starting point.'],
+      ['Curved spacetime', 'Mass and energy tell spacetime how to curve, and curved spacetime tells matter how to move. Objects in free fall follow the straightest possible paths, called geodesics.'],
+      ['Testable predictions', 'The theory predicts the bending of starlight by the Sun, gravitational time dilation, gravitational waves and black holes. Each has been observed.'],
+    ],
+    deepDive: [
+      ['Einstein field equations', 'The equations relate the geometry of spacetime (the Einstein tensor) to the distribution of energy and momentum (the stress-energy tensor). They are ten coupled non-linear equations, which is why exact solutions are rare and often describe idealised cases such as the Schwarzschild and Kerr black holes.'],
+      ['Limits', 'General relativity is a classical theory. It predicts singularities where it breaks down, and it has not been successfully combined with quantum mechanics into a complete theory of quantum gravity.'],
+    ],
+    why: 'GPS satellites must correct for relativistic time effects to stay accurate. The theory also underpins modern cosmology, gravitational-wave astronomy and our understanding of black holes.',
+    history: [[1687, 'Newton publishes his law of universal gravitation.'], [1915, 'Einstein presents the field equations of general relativity.'], [1919, 'Eddington\'s eclipse expedition measures starlight deflection consistent with the theory.'], [1971, 'Hafele–Keating experiment flies atomic clocks around the world to test time dilation.'], [2015, 'LIGO detects gravitational waves from a black-hole merger.']],
+    contributors: [['Albert Einstein', 'Developed the theory', '1879–1955'], ['Arthur Eddington', 'Led the 1919 eclipse observations', '1882–1944'], ['Karl Schwarzschild', 'Found the first exact solution', '1873–1916'], ['Roy Kerr', 'Solution for rotating black holes', 'b. 1934']],
+    facts: ['GPS clocks run faster by about 45 microseconds a day because of weaker gravity at altitude, partly offset by about 7 microseconds of slowing from their speed; the net effect is about 38 microseconds per day.', 'Mercury\'s orbit precesses slightly more than Newtonian gravity predicts, and general relativity explains the difference.', 'The first gravitational waves were detected a century after Einstein predicted them.'],
+    related: [['spacetime', 'The stage whose geometry the theory describes'], ['black-holes', 'The most extreme prediction of the theory'], ['big-bang', 'Provides the equations that describe an expanding universe'], ['quantum-mechanics', 'The unfinished unification problem']],
+    questions: (id) => [
+      q.mcq(id, 1, 'According to general relativity, gravity is…', ['A force carried by invisible strings', 'The curvature of spacetime', 'A form of magnetism', 'An illusion with no effect'], 1, 'Mass and energy curve spacetime, and free-falling objects follow that curvature.'),
+      q.mcq(id, 2, 'Which 1919 observation helped confirm the theory?', ['Starlight bending around the Sun during an eclipse', 'The discovery of Neptune', 'The first radio broadcast', 'The detection of the Higgs boson'], 0, 'Eddington\'s expedition measured the apparent shift of stars near the eclipsed Sun.', 2),
+      q.tf(id, 3, 'GPS satellites need relativistic corrections to remain accurate.', true, 'Without correcting for both special and general relativistic time effects, position errors would grow by kilometres per day.', 2),
+      q.tf(id, 4, 'General relativity has been merged with quantum mechanics into a finished theory of quantum gravity.', false, 'Quantum gravity remains an open problem.', 1),
+    ],
+  }),
+  d({
+    id: 'spacetime', title: 'Spacetime', category: 'physics', subcategory: 'Relativity', wiki: 'Spacetime',
+    intro: 'The four-dimensional fabric that merges the three dimensions of space with the one dimension of time.',
+    eli5: 'Where something is and when it happens belong together, like the address and the time on a ticket. Spacetime is the whole map of all the wheres and whens.',
+    understanding: [
+      ['Events', 'An event is a point in spacetime: a place and a moment. Physics asks how events are related, and relativity shows that different observers can disagree about distances and durations while agreeing on a combined quantity, the spacetime interval.'],
+      ['Light cones', 'Light sets the speed limit for cause and effect. The light cone of an event marks every other event that could influence it or be influenced by it.'],
+      ['Geometry as gravity', 'In general relativity, spacetime is not a fixed background. Matter bends it, and the bending is what we call gravity.'],
+    ],
+    deepDive: [
+      ['Minkowski space', 'In special relativity, Hermann Minkowski showed that spacetime has a geometry in which the interval is s² = −c²t² + x² + y² + z². The minus sign distinguishes time from space and gives rise to the light-cone structure.'],
+      ['Is spacetime fundamental?', 'Some approaches to quantum gravity, such as loop quantum gravity and holography, suggest that spacetime may emerge from something more basic. This is an active research question, not a settled result.'],
+    ],
+    why: 'Thinking in spacetime explains time dilation, why GPS needs correction, how black holes trap light and how the universe can expand.',
+    history: [[1905, 'Einstein publishes special relativity.'], [1908, 'Minkowski presents the unified spacetime view.'], [1915, 'General relativity makes spacetime dynamical.'], [1916, 'Schwarzschild solves the field equations for a point mass.']],
+    contributors: [['Hermann Minkowski', 'Formulated spacetime geometry', '1864–1909'], ['Albert Einstein', 'Relativity', '1879–1955'], ['Henri Poincaré', 'Contributed to relativity\'s mathematical foundations', '1854–1912']],
+    facts: ['Minkowski told his audience in 1908 that space by itself and time by itself were doomed to fade into mere shadows.', 'Two observers moving relative to each other can disagree about whether two events were simultaneous.'],
+    related: [['general-relativity', 'Makes spacetime curved and dynamic'], ['black-holes', 'Regions where spacetime curvature traps light'], ['big-bang', 'The expansion of spacetime itself'], ['event-horizon', 'A boundary in spacetime from which nothing can return']],
+    questions: (id) => [
+      q.mcq(id, 1, 'Who showed that space and time can be treated as one four-dimensional geometry?', ['Hermann Minkowski', 'Galileo Galilei', 'James Clerk Maxwell', 'Edwin Hubble'], 0, 'Minkowski reformulated special relativity in 1908 as geometry in four dimensions.', 2),
+      q.tf(id, 2, 'In relativity, all observers agree on whether two distant events were simultaneous.', false, 'Simultaneity depends on the observer\'s motion.', 2),
+      q.mcq(id, 3, 'In general relativity, spacetime is…', ['A fixed, unchanging background', 'Dynamic and shaped by mass and energy', 'Only a mathematical trick with no physical meaning', 'Made of tiny solid particles'], 1, 'Matter and energy shape spacetime, and spacetime guides matter.'),
+    ],
+  }),
+  d({
+    id: 'entropy', title: 'Entropy', category: 'physics', subcategory: 'Thermodynamics', wiki: 'Entropy',
+    intro: 'A measure of how many microscopic arrangements are consistent with what we see, and the reason heat flows from hot to cold.',
+    eli5: 'A tidy room can be arranged in very few ways, but a messy room can be messy in millions of ways. Things drift toward the messy side simply because there are so many more ways to be messy.',
+    understanding: [
+      ['The second law', 'In an isolated system, total entropy never decreases. Heat spontaneously flows from hot to cold, never the reverse, and that is why perpetual-motion machines of the second kind are impossible.'],
+      ['Counting microstates', 'Ludwig Boltzmann defined entropy as S = k ln W, where W counts the microscopic arrangements matching a given large-scale state. High-entropy states are overwhelmingly more probable.'],
+      ['Not just disorder', '"Disorder" is a useful but loose picture. A more precise one is missing information about the exact microscopic state.'],
+    ],
+    deepDive: [
+      ['Information entropy', 'Claude Shannon defined an analogous quantity in 1948 to measure uncertainty in a message. The mathematical forms match, and the link between thermodynamic and information entropy is deep, as shown in analyses of Maxwell\'s demon and Landauer\'s principle.'],
+      ['Arrow of time', 'The fundamental laws of physics are almost time-symmetric, yet we experience a direction of time. The standard explanation is that the early universe had very low entropy.'],
+    ],
+    why: 'Entropy limits the efficiency of engines and refrigerators, explains why life needs a constant energy supply, and sets the direction of time in everyday experience.',
+    history: [[1824, 'Sadi Carnot analyses the limits of heat engines.'], [1865, 'Rudolf Clausius coins the term entropy.'], [1877, 'Boltzmann gives the statistical interpretation.'], [1948, 'Shannon introduces information entropy.']],
+    contributors: [['Rudolf Clausius', 'Named and formalised entropy', '1822–1888'], ['Ludwig Boltzmann', 'Statistical definition', '1844–1906'], ['Claude Shannon', 'Information theory', '1916–2001']],
+    facts: ['Boltzmann\'s formula is engraved on his tombstone in Vienna.', 'Life locally decreases entropy by exporting more entropy to its surroundings, so the second law is not violated.'],
+    related: [['quantum-mechanics', 'Quantum states provide the countable microstates'], ['black-holes', 'Black holes have enormous entropy'], ['hawking-radiation', 'Linked black-hole thermodynamics and quantum theory'], ['big-bang', 'The universe began in a very low-entropy state']],
+    questions: (id) => [
+      q.mcq(id, 1, 'Who gave entropy its statistical interpretation, S = k ln W?', ['Rudolf Clausius', 'Ludwig Boltzmann', 'Isaac Newton', 'James Watt'], 1, 'Boltzmann connected entropy to counting microscopic arrangements.'),
+      q.tf(id, 2, 'The second law says the entropy of an isolated system never decreases.', true, 'That is its standard statement.'),
+      q.tf(id, 3, 'Living things violate the second law because they are highly ordered.', false, 'Organisms are open systems; they increase the entropy of their surroundings by more than they reduce their own.', 2),
+    ],
+  }),
+  d({
+    id: 'electromagnetism', title: 'Electromagnetism', category: 'physics', subcategory: 'Electromagnetism', wiki: 'Electromagnetism',
+    intro: 'The force between electric charges, and the unified theory showing that electricity, magnetism and light are one phenomenon.',
+    eli5: 'Rubbing a balloon makes it stick to a wall, and a magnet sticks to the fridge. Both are the same invisible push and pull, and light is a wave of that push and pull travelling through space.',
+    understanding: [
+      ['Fields', 'Electric charges create electric fields; moving charges create magnetic fields. A changing magnetic field creates an electric field and vice versa, which is how generators and transformers work.'],
+      ['Maxwell\'s equations', 'Four equations summarise classical electromagnetism. They predict self-sustaining electromagnetic waves travelling at a speed matching the measured speed of light.'],
+      ['The spectrum', 'Radio waves, microwaves, visible light, X-rays and gamma rays are all electromagnetic waves that differ only in frequency.'],
+    ],
+    deepDive: [
+      ['Gauge symmetry', 'Electromagnetism is the prototype of gauge theories. Its quantum version, quantum electrodynamics, treats the force as exchange of photons and is extremely accurate.'],
+      ['Electroweak unification', 'In the 1960s, Glashow, Salam and Weinberg showed that electromagnetism and the weak nuclear force are two faces of one electroweak interaction at high energies.'],
+    ],
+    why: 'Almost all of modern technology depends on it: power grids, motors, radio, computers, medical imaging and fibre-optic communication.',
+    history: [[1820, 'Ørsted observes that an electric current deflects a compass needle.'], [1831, 'Faraday discovers electromagnetic induction.'], [1865, 'Maxwell publishes his dynamical theory of the electromagnetic field.'], [1887, 'Hertz generates and detects radio waves.']],
+    contributors: [['Michael Faraday', 'Induction and field concept', '1791–1867'], ['James Clerk Maxwell', 'Unified theory', '1831–1879'], ['Heinrich Hertz', 'Demonstrated radio waves', '1857–1894']],
+    facts: ['Maxwell noticed the predicted wave speed matched light and concluded that light is an electromagnetic wave.', 'Visible light is a very narrow slice of the electromagnetic spectrum.'],
+    related: [['quantum-mechanics', 'Quantum electrodynamics describes light-matter interaction'], ['general-relativity', 'Maxwell\'s equations inspired special relativity'], ['transistor', 'Electronics rely on controlling electric fields in materials']],
+    questions: (id) => [
+      q.mcq(id, 1, 'Who unified electricity, magnetism and light in a set of equations?', ['Michael Faraday', 'James Clerk Maxwell', 'Alessandro Volta', 'Nikola Tesla'], 1, 'Maxwell\'s equations unified them in the 1860s.'),
+      q.mcq(id, 2, 'Which of these is NOT an electromagnetic wave?', ['X-rays', 'Radio waves', 'Sound waves', 'Visible light'], 2, 'Sound is a mechanical pressure wave that needs a medium.'),
+      q.tf(id, 3, 'A changing magnetic field can produce an electric field.', true, 'This is Faraday\'s law of induction.', 2),
+    ],
+  }),
+]

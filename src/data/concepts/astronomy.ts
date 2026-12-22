@@ -1,0 +1,125 @@
+import { defineConcept as d, q } from '../helpers'
+
+export const astronomy = [
+  d({
+    id: 'black-holes', title: 'Black Holes', category: 'astronomy', subcategory: 'Black holes', wiki: 'Black hole',
+    intro: 'Regions of spacetime where gravity is so strong that nothing, not even light, can escape once it crosses the boundary.',
+    eli5: 'A black hole is a spot in space that pulls so hard that even light gets stuck. It is not a hole you can fall through like a drain; it is a place where a huge amount of stuff is squeezed into a tiny space.',
+    understanding: [
+      ['How they form', 'The most common black holes form when a very massive star runs out of fuel, its core collapses and gravity overwhelms every force that could resist. Supermassive ones, millions to billions of solar masses, sit at the centres of most large galaxies.'],
+      ['What you could see', 'A black hole emits no light of its own, but we detect it by the hot glowing gas swirling into it, by stars orbiting an unseen mass, by gravitational waves from mergers and, since 2019, by an image of its shadow.'],
+      ['Not cosmic vacuum cleaners', 'Far from the hole, its gravity is the same as any object of equal mass. If the Sun were replaced by a black hole of the same mass, Earth would keep orbiting as before (but it would be very dark and cold).'],
+    ],
+    deepDive: [
+      ['Structure', 'A simple black hole has an event horizon and, according to classical general relativity, a singularity of infinite density at the centre. Most physicists expect the singularity to signal the theory\'s breakdown rather than infinite density itself. Rotating black holes have an ergosphere in which spacetime is dragged around.'],
+      ['The information paradox', 'Hawking radiation suggests black holes evaporate. If the radiation is purely thermal, the information about what fell in appears to be lost, which conflicts with quantum mechanics. Proposed resolutions are still debated.'],
+    ],
+    why: 'Black holes are natural laboratories for testing gravity and quantum theory together, they shape galaxy evolution, and their mergers provide a new way of observing the universe through gravitational waves.',
+    history: [[1783, 'John Michell imagines a star so massive that light cannot escape.'], [1916, 'Schwarzschild finds the first black-hole solution of general relativity.'], [1971, 'Cygnus X-1 becomes the first strong black-hole candidate.'], [2015, 'LIGO detects gravitational waves from two merging black holes.'], [2019, 'The Event Horizon Telescope releases the first image of a black hole\'s shadow (in galaxy M87).']],
+    contributors: [['Karl Schwarzschild', 'First exact solution', '1873–1916'], ['Subrahmanyan Chandrasekhar', 'Stellar collapse limits', '1910–1995'], ['Roger Penrose', 'Singularity theorems', 'b. 1931'], ['Stephen Hawking', 'Black-hole radiation', '1942–2018']],
+    facts: ['The name "black hole" was popularised by John Archibald Wheeler in 1967.', 'The supermassive black hole at the Milky Way\'s centre, Sagittarius A*, has about four million solar masses.', 'Roger Penrose, Reinhard Genzel and Andrea Ghez shared the 2020 Nobel Prize in Physics for black-hole research.'],
+    related: [['event-horizon', 'The one-way boundary of a black hole'], ['general-relativity', 'The theory that predicts them'], ['hawking-radiation', 'The quantum process by which they may evaporate'], ['spacetime', 'Spacetime curvature is why light cannot escape'], ['quantum-mechanics', 'Needed to resolve what happens at the centre']],
+    questions: (id) => [
+      q.mcq(id, 1, 'What is the boundary beyond which nothing can escape a black hole called?', ['The photosphere', 'The event horizon', 'The corona', 'The Kuiper belt'], 1, 'The event horizon marks the point of no return.'),
+      q.tf(id, 2, 'If the Sun became a black hole of the same mass, Earth\'s orbit would immediately change.', false, 'Gravity at a distance depends only on mass, so the orbit would stay the same.', 2),
+      q.mcq(id, 3, 'In what year was the first image of a black hole\'s shadow released?', ['1971', '1999', '2019', '2024'], 2, 'The Event Horizon Telescope collaboration released the M87 image in April 2019.', 2),
+      q.mcq(id, 4, 'Which theory first predicted black holes?', ['Newtonian gravity', 'General relativity', 'Quantum chromodynamics', 'Special relativity'], 1, 'Schwarzschild found the solution to Einstein\'s equations in 1916.'),
+    ],
+  }),
+  d({
+    id: 'event-horizon', title: 'Event Horizon', category: 'astronomy', subcategory: 'Black holes', wiki: 'Event horizon',
+    intro: 'The boundary around a black hole beyond which events cannot affect an outside observer.',
+    eli5: 'Imagine a river flowing toward a waterfall so fast that even the fastest swimmer cannot get back upstream. The event horizon is the edge past which the water flows too fast to swim back.',
+    understanding: [
+      ['A one-way surface', 'Inside the horizon, every possible path leads further in. It is not a solid surface, and a freely falling observer would notice nothing special at the moment of crossing for a large black hole.'],
+      ['The size', 'For a non-rotating black hole the horizon radius is the Schwarzschild radius, about 3 km for each solar mass.'],
+      ['Seen from outside', 'A distant observer sees an infalling clock slow and its light redden as it nears the horizon, never quite watching it cross.'],
+    ],
+    deepDive: [
+      ['Tidal forces', 'For stellar-mass black holes, tidal forces at the horizon are enormous and would tear an object apart ("spaghettification"). For supermassive ones, tides at the horizon are gentle.'],
+      ['Firewalls and complementarity', 'Attempts to reconcile quantum mechanics with horizons led to debates about whether an infalling observer meets a "firewall". The question remains unresolved.'],
+    ],
+    why: 'The horizon is where gravity, quantum theory and information meet, which makes it central to modern theoretical physics.',
+    history: [[1916, 'Schwarzschild radius appears in his solution.'], [1958, 'David Finkelstein clarifies the nature of the horizon.'], [1974, 'Hawking shows horizons radiate quantum mechanically.']],
+    contributors: [['Karl Schwarzschild', 'Horizon radius', '1873–1916'], ['David Finkelstein', 'Interpretation as one-way membrane', '1929–2016'], ['Stephen Hawking', 'Horizon thermodynamics', '1942–2018']],
+    facts: ['The Event Horizon Telescope is named after this boundary; it imaged the shadow just outside it.', 'The horizon of Earth, if compressed into a black hole, would be about nine millimetres in radius.'],
+    related: [['black-holes', 'The objects that have horizons'], ['hawking-radiation', 'Emission related to the horizon'], ['spacetime', 'The horizon is a feature of spacetime geometry']],
+    questions: (id) => [
+      q.tf(id, 1, 'The event horizon is a solid physical surface.', false, 'It is a boundary in spacetime, not a material surface.'),
+      q.mcq(id, 2, 'Roughly how large is the Schwarzschild radius per solar mass?', ['3 metres', '3 kilometres', '3,000 kilometres', '3 light-years'], 1, 'About 2.95 km per solar mass.', 2),
+      q.tf(id, 3, 'From outside, light escaping from inside the horizon can be seen.', false, 'No signal from inside can reach an outside observer.'),
+    ],
+  }),
+  d({
+    id: 'hawking-radiation', title: 'Hawking Radiation', category: 'physics', subcategory: 'Quantum mechanics', wiki: 'Hawking radiation',
+    intro: 'The faint thermal glow predicted to leak from black holes through quantum effects near the event horizon.',
+    eli5: 'Black holes are not totally black. Because of strange rules of tiny things, they very slowly give off a little heat, and over a gigantic amount of time they could shrink away.',
+    understanding: [
+      ['The prediction', 'In 1974 Stephen Hawking combined quantum field theory with general relativity near a horizon and found that a black hole should emit radiation as if it had a temperature inversely proportional to its mass.'],
+      ['Evaporation', 'Emitting radiation carries away energy, so the black hole loses mass. Large black holes are far colder than the cosmic microwave background and currently absorb more than they emit.'],
+      ['Never observed', 'Hawking radiation has not been detected from a real black hole because it is far too faint. Analogue experiments in laboratory fluids and optics have studied similar effects.'],
+    ],
+    deepDive: [
+      ['Black-hole thermodynamics', 'Bekenstein and Hawking showed that black-hole entropy is proportional to horizon area, linking gravity, thermodynamics and quantum theory.'],
+      ['Popular picture caveat', 'The common explanation with virtual particle pairs, one falling in and one escaping, is a heuristic. Hawking himself noted it is not a rigorous description.'],
+    ],
+    why: 'It showed that gravity, thermodynamics and quantum theory are deeply linked, and it set up the black-hole information paradox, a main guide for research in quantum gravity.',
+    history: [[1972, 'Jacob Bekenstein proposes that black holes have entropy.'], [1974, 'Hawking publishes his radiation result.'], [1976, 'Hawking raises the information-loss problem.'], [2010, 'Laboratory analogue of Hawking radiation reported in an optical system.']],
+    contributors: [['Stephen Hawking', 'Predicted the radiation', '1942–2018'], ['Jacob Bekenstein', 'Black-hole entropy', '1947–2015'], ['William Unruh', 'Related Unruh effect', 'b. 1945']],
+    facts: ['A black hole with the mass of the Sun would have a temperature of roughly sixty billionths of a kelvin.', 'Hawking\'s memorial stone in Westminster Abbey is inscribed with the equation for black-hole entropy.'],
+    related: [['black-holes', 'The objects that radiate'], ['quantum-mechanics', 'The source of the effect'], ['entropy', 'Black holes carry entropy proportional to horizon area'], ['event-horizon', 'Where the radiation originates']],
+    questions: (id) => [
+      q.mcq(id, 1, 'Who predicted that black holes emit thermal radiation?', ['Stephen Hawking', 'Edwin Hubble', 'Carl Sagan', 'Richard Feynman'], 0, 'Hawking published the result in 1974.'),
+      q.tf(id, 2, 'Hawking radiation has been directly detected coming from a real black hole.', false, 'It is too faint; only analogue laboratory experiments exist.', 2),
+      q.mcq(id, 3, 'A more massive black hole has a …', ['Lower temperature', 'Higher temperature', 'The same temperature', 'No temperature'], 0, 'Temperature is inversely proportional to mass.', 3),
+    ],
+  }),
+  d({
+    id: 'big-bang', title: 'The Big Bang', category: 'astronomy', subcategory: 'Cosmology', wiki: 'Big Bang',
+    intro: 'The scientific model describing how the universe expanded from an extremely hot, dense early state about 13.8 billion years ago.',
+    eli5: 'Long ago, everything in the universe was packed together, very hot and tiny. Then space itself began to stretch, and it has been stretching ever since, carrying galaxies apart like raisins in rising dough.',
+    understanding: [
+      ['Not an explosion in space', 'The Big Bang was not an explosion at a point in an existing empty space. It describes the expansion of space everywhere at once.'],
+      ['Evidence', 'Four main observations support it: galaxies recede with speed proportional to distance, the cosmic microwave background, the abundances of light elements like hydrogen and helium, and the large-scale structure of galaxies.'],
+      ['What it does not explain', 'The model describes the universe from a fraction of a second after the start. It does not explain what, if anything, came before, or why the universe began in that state.'],
+    ],
+    deepDive: [
+      ['Inflation', 'The inflation hypothesis proposes an extremely rapid expansion in the first tiny fraction of a second. It would explain the universe\'s uniformity and flatness and seed galaxies from quantum fluctuations, but it is not yet confirmed.'],
+      ['Dark matter and dark energy', 'The standard ΛCDM model says ordinary matter is only about 5% of the universe\'s energy content; roughly 27% is dark matter and 68% is dark energy, whose nature is unknown.'],
+    ],
+    why: 'It gives a coherent history of everything, from the origin of atoms to the formation of stars and galaxies, and shows that the cosmos is a changing thing with a testable past.',
+    history: [[1927, 'Georges Lemaître proposes an expanding universe that began from a "primeval atom".'], [1929, 'Edwin Hubble reports the relation between galaxy distance and recession speed.'], [1965, 'Penzias and Wilson detect the cosmic microwave background.'], [1992, 'COBE finds tiny temperature variations in the background.'], [2013, 'Planck satellite refines the universe\'s age to about 13.8 billion years.']],
+    contributors: [['Georges Lemaître', 'Proposed expansion and early dense state', '1894–1966'], ['Edwin Hubble', 'Observed galactic recession', '1889–1953'], ['Arno Penzias', 'Co-discovered the CMB', '1933–2024'], ['Robert Wilson', 'Co-discovered the CMB', 'b. 1936']],
+    facts: ['The name "Big Bang" was used by Fred Hoyle in a 1949 radio broadcast; he later said he did not mean it as an insult.', 'A small fraction of the static on an old analogue TV tuned between channels came from the cosmic microwave background.'],
+    related: [['general-relativity', 'Provides the equations of the expanding universe'], ['spacetime', 'It is spacetime itself that expands'], ['entropy', 'The early universe had very low entropy'], ['quantum-mechanics', 'Quantum fluctuations seeded structure']],
+    questions: (id) => [
+      q.mcq(id, 1, 'Roughly how old is the universe according to current measurements?', ['4.5 billion years', '13.8 billion years', '100 billion years', '6,000 years'], 1, 'Planck data give about 13.8 billion years.'),
+      q.tf(id, 2, 'The Big Bang was an explosion from a single point in an existing empty space.', false, 'It describes the expansion of space itself everywhere.', 2),
+      q.mcq(id, 3, 'Which discovery in 1965 strongly supported the Big Bang model?', ['Cosmic microwave background', 'Pulsars', 'Neptune', 'Dark matter'], 0, 'Penzias and Wilson found the leftover glow of the early universe.', 2),
+    ],
+  }),
+  d({
+    id: 'exoplanets', title: 'Exoplanets', category: 'astronomy', subcategory: 'Planets', wiki: 'Exoplanet',
+    intro: 'Planets that orbit stars other than our Sun; thousands are now known, and most stars appear to have planets.',
+    eli5: 'Our Sun has planets, and so do many other stars. Scientists find them by watching for a star to dim a tiny bit when a planet passes in front, or to wobble when a planet tugs on it.',
+    understanding: [
+      ['Transit method', 'When a planet crosses its star\'s face as seen from Earth, the star\'s brightness dips slightly. The dip size gives the planet\'s radius; repeated dips give its orbit.'],
+      ['Radial velocity', 'A planet\'s gravity makes its star wobble. Tiny Doppler shifts in the star\'s light reveal the planet\'s minimum mass.'],
+      ['A zoo of worlds', 'Discoveries include hot Jupiters, super-Earths and mini-Neptunes, types that have no counterpart in our Solar System.'],
+    ],
+    deepDive: [
+      ['Habitable zone', 'The habitable zone is the range of distances where liquid water could exist on a planet\'s surface. It is a starting point for finding promising targets, not evidence of life.'],
+      ['Atmosphere spectroscopy', 'Telescopes such as JWST analyse starlight filtered through a planet\'s atmosphere during transit to identify molecules like water vapour and carbon dioxide.'],
+    ],
+    why: 'Exoplanets help us understand how planetary systems form and whether Earth-like conditions are common, a step toward the question of life elsewhere.',
+    history: [[1992, 'First exoplanets confirmed around the pulsar PSR B1257+12.'], [1995, 'Mayor and Queloz find 51 Pegasi b, orbiting a Sun-like star.'], [2009, 'NASA launches the Kepler mission.'], [2022, 'JWST begins detailed exoplanet atmosphere studies.']],
+    contributors: [['Michel Mayor', 'Co-discovered 51 Pegasi b', 'b. 1942'], ['Didier Queloz', 'Co-discovered 51 Pegasi b', 'b. 1966'], ['Aleksander Wolszczan', 'First confirmed exoplanets', 'b. 1946'], ['William Borucki', 'Kepler mission lead', 'b. 1939']],
+    facts: ['Mayor and Queloz shared the 2019 Nobel Prize in Physics for their discovery.', 'Some known planets orbit their stars in less than a day.'],
+    related: [['big-bang', 'Planets formed from material forged after the Big Bang'], ['evolution', 'Habitability asks where life could evolve'], ['photosynthesis', 'Atmospheric gases may be biosignatures']],
+    questions: (id) => [
+      q.mcq(id, 1, 'Which detection method looks for a dip in a star\'s brightness?', ['Transit method', 'Radial velocity', 'Direct imaging', 'Pulsar timing'], 0, 'A transiting planet blocks a tiny fraction of the starlight.'),
+      q.tf(id, 2, 'The habitable zone proves a planet has life.', false, 'It only indicates temperatures that could permit liquid water.', 2),
+      q.mcq(id, 3, 'The first exoplanet found around a Sun-like star was…', ['51 Pegasi b', 'Proxima b', 'Kepler-452b', 'TRAPPIST-1e'], 0, 'Discovered in 1995 by Mayor and Queloz.', 2),
+    ],
+  }),
+]

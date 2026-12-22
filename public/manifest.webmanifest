@@ -1,0 +1,10 @@
+{
+  "name": "MINDSCAPE — Where curiosity becomes knowledge",
+  "short_name": "MINDSCAPE",
+  "description": "An open-source universe of human knowledge. Discover, explore, understand, challenge, remember.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf8ec",
+  "theme_color": "#fdf8ec",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
