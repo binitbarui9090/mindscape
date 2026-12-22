@@ -1,5 +1,7 @@
 # MINDSCAPE
 
+**Live demo:** https://mindscape-explore.netlify.app · **Source:** https://github.com/binitbarui9090/mindscape
+
 **Where curiosity becomes knowledge.**
 
 An open-source, local-first knowledge exploration platform. Discover → Explore → Understand → Challenge → Remember.
