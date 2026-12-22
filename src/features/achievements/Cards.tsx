@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useStore } from '@/store'
-import { CardCanvas } from './CardCanvas'
+import { CardCanvas, useHolder } from './CardCanvas'
 import { cardFileName, cardToBlob } from './renderCard'
 import { Icon } from '@/components/Icon'
 import { toast } from '@/components/Toast'
@@ -24,13 +24,16 @@ async function share(card: EarnedCard) {
 export default function Cards() {
   const { id } = useParams(); const nav = useNavigate()
   const cards = useStore((s) => s.cards)
+  const profileName = useHolder(); const saveProfile = useStore((s) => s.saveProfile)
+  const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
   const current = id ? cards.find((c) => c.id === decodeURIComponent(id)) : null
 
   if (id && !current) return <div className="wrap-narrow section stack"><h1>Card not found</h1><p className="muted">It may have been deleted, or it lives on another device — cards are stored only in your browser.</p><Link className="btn" to="/cards">All cards</Link></div>
 
   if (current) {
-    const act = (f: (c: EarnedCard) => Promise<void>) => async () => { setBusy(true); try { await f(current) } finally { setBusy(false) } }
+    const shown = { ...current, holder: profileName || current.holder }
+    const act = (f: (c: EarnedCard) => Promise<void>) => async () => { setBusy(true); try { await f(shown) } finally { setBusy(false) } }
     return (
       <div className="wrap section page-in" style={{ display: 'grid', gap: 'var(--s7)', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', alignItems: 'start' }}>
         <div style={{ maxWidth: 460, width: '100%', justifySelf: 'center' }}><CardCanvas card={current} tilt /></div>
@@ -38,12 +41,18 @@ export default function Cards() {
           <button className="btn btn-ghost btn-sm" onClick={() => nav('/cards')}>← All cards</button>
           <p className="eyebrow">{current.levelName}</p>
           <h1 style={{ fontSize: 'var(--t-2xl)' }}>{current.title}</h1>
-          <p className="muted">Earned by <strong>{current.holder}</strong> on {fmtDate(current.at)} {current.kind === 'quest' ? <>with {current.correct} of {current.total} quest XP. This tier is not challenge-verified.</> : <>with {current.correct}/{current.total} ({Math.round(current.correct / current.total * 100)}%).</>}</p>
+          <p className="muted">Earned by <strong>{shown.holder}</strong> on {fmtDate(current.at)} {current.kind === 'quest' ? <>with {current.correct} of {current.total} quest XP. This tier is not challenge-verified.</> : <>with {current.correct}/{current.total} ({Math.round(current.correct / current.total * 100)}%).</>}</p>
           <div className="row">
             <button className="btn btn-primary" disabled={busy} onClick={act(download)}><Icon name="download" size={18} /> Download PNG</button>
             <button className="btn" disabled={busy} onClick={act(share)}><Icon name="share" size={18} /> Share</button>
             {current.conceptId && <Link className="btn btn-ghost" to={`/play/topic/${current.conceptId}`}>{current.kind === 'quest' ? 'Take the challenge' : 'Improve score'}</Link>}
           </div>
+          {!profileName && (
+            <form className="row" onSubmit={(e) => { e.preventDefault(); if (draft.trim()) { saveProfile({ name: draft }); toast('Name added to your cards') } }}>
+              <label htmlFor="cname" className="sr-only">Your name on the card</label>
+              <input id="cname" className="field" style={{ maxWidth: 260 }} maxLength={40} placeholder="Add your name to the card" value={draft} onChange={(e) => setDraft(e.target.value)} />
+              <button className="btn" disabled={!draft.trim()}>Put my name on it</button>
+            </form>)}
           <p className="note">Cards are generated on your device. This is a MINDSCAPE learning achievement and is not an official academic qualification or accredited certificate.</p>
         </div>
       </div>

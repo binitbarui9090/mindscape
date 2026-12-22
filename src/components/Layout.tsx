@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useLocation, Link } from 'react-router-dom'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Palette } from './Palette'
 import { Icon } from './Icon'
 import { useStore } from '@/store'
 import { CONCEPTS } from '@/data'
@@ -15,6 +16,7 @@ const LINKS = [
   { to: '/challenges', label: 'Challenges', icon: 'bolt' },
   { to: '/profile', label: 'You', icon: 'user' },
 ]
+const MAIN = LINKS.slice(1, 4)
 const MORE = [
   { to: '/timeline', label: 'Timeline' },
   { to: '/compare', label: 'Compare' },
@@ -26,6 +28,23 @@ export function Layout() {
   const { pathname } = useLocation()
   const name = useStore((s) => s.profile?.name)
   const moreRef = useRef<HTMLDetailsElement>(null)
+  const linksRef = useRef<HTMLElement>(null)
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null)
+  const [palette, setPalette] = useState(false)
+  const [sheet, setSheet] = useState(false)
+  // sliding active indicator under the current page's link
+  useLayoutEffect(() => {
+    const place = () => { const a = linksRef.current?.querySelector<HTMLElement>('a[aria-current="page"]:not(.more-inline-hidden)'); setPill(a && a.offsetWidth ? { x: a.offsetLeft, w: a.offsetWidth } : null) }
+    place(); addEventListener('resize', place); return () => removeEventListener('resize', place)
+  }, [pathname])
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null; const typing = !!t?.closest('input, textarea, select, [contenteditable="true"]')
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey)) { e.preventDefault(); setPalette(true) }
+    }
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k)
+  }, [])
+  useEffect(() => { setSheet(false) }, [pathname])
   const theme = useStore((s) => s.prefs.theme)
   const setPrefs = useStore((s) => s.setPrefs)
   const [sysDark, setSysDark] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches)
@@ -58,8 +77,9 @@ export function Layout() {
       <header className="nav">
         <div className="wrap">
           <Link to="/" className="brand" aria-label="MINDSCAPE home"><Sketch name="burst" hue={250} size={30} />MINDSCAPE</Link>
-          <nav className="nav-links" aria-label="Primary">
-            {LINKS.slice(1, 4).map((l) => <NavLink key={l.to} to={l.to}>{l.label}</NavLink>)}
+          <nav className="nav-links" aria-label="Primary" ref={linksRef}>
+            <span className="nav-pill" aria-hidden="true" style={pill ? { transform: `translateX(${pill.x}px)`, width: pill.w, opacity: 1 } : { opacity: 0 }} />
+            {MAIN.map((l) => <NavLink key={l.to} to={l.to}>{l.label}</NavLink>)}
             {MORE.map((l) => <NavLink key={l.to} to={l.to} className="more-inline">{l.label}</NavLink>)}
           </nav>
           <details className="more" ref={moreRef}>
@@ -67,6 +87,7 @@ export function Layout() {
             <div className="more-menu">{MORE.map((l) => <NavLink key={l.to} to={l.to} onClick={() => moreRef.current?.removeAttribute('open')}>{l.label}</NavLink>)}<NavLink to="/privacy" onClick={() => moreRef.current?.removeAttribute('open')}>Privacy &amp; sources</NavLink></div>
           </details>
           <span className="nav-spacer" />
+          <button type="button" className="nav-search" onClick={() => setPalette(true)} aria-label="Search (press Command K or slash)"><Icon name="search" size={15} /><span>Search</span><kbd>⌘K</kbd></button>
           <Link className="btn btn-sm btn-ghost" to={`/concept/${surprise()}`} aria-label="Surprise me — open a random concept"><Icon name="dice" size={16} /> <span className="hide-md">Surprise me</span></Link>
           <button className="btn btn-sm btn-ghost btn-icon theme-toggle" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setPrefs({ theme: dark ? 'light' : 'dark' })}><Icon name={dark ? 'sun' : 'moon'} size={18} /></button>
           <NavLink className="btn btn-sm" to="/profile">{name ? name : 'Profile'}</NavLink>
@@ -84,8 +105,23 @@ export function Layout() {
         </div>
       </footer>}
       <nav className="tabbar" aria-label="Primary mobile">
-        {LINKS.map((l) => <NavLink key={l.to} to={l.to} end={l.end}><Icon name={l.icon} />{l.label}</NavLink>)}
+        {LINKS.slice(0, 4).map((l) => <NavLink key={l.to} to={l.to} end={l.end}><Icon name={l.icon} />{l.label}</NavLink>)}
+        <button type="button" className={sheet ? 'on' : ''} aria-expanded={sheet} aria-haspopup="dialog" onClick={() => setSheet((v) => !v)}><Icon name="plus" />More</button>
       </nav>
+      {sheet && (
+        <div className="msheet-back" onClick={() => setSheet(false)}>
+          <div className="msheet" role="dialog" aria-label="More" onClick={(e) => e.stopPropagation()}>
+            <div className="msheet-grid">
+              {[...MORE, { to: '/profile', label: name ?? 'Profile' }, { to: '/privacy', label: 'Privacy' }].map((l) => <NavLink key={l.to} to={l.to} onClick={() => setSheet(false)}>{l.label}</NavLink>)}
+            </div>
+            <div className="msheet-row">
+              <button type="button" className="btn" onClick={() => { setSheet(false); setPalette(true) }}><Icon name="search" size={16} /> Search</button>
+              <Link className="btn" to={`/concept/${surprise()}`}><Icon name="dice" size={16} /> Surprise me</Link>
+              <button type="button" className="btn" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setPrefs({ theme: dark ? 'light' : 'dark' })}><Icon name={dark ? 'sun' : 'moon'} size={16} /> {dark ? 'Light mode' : 'Dark mode'}</button>
+            </div>
+          </div>
+        </div>)}
+      {palette && <Palette onClose={() => setPalette(false)} />}
       <Toaster />
     </>
   )

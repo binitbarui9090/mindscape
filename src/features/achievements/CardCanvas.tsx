@@ -1,9 +1,15 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import type { EarnedCard } from '@/store/types'
 import { renderCard, CARD_W, CARD_H } from './renderCard'
+import { useStore } from '@/store'
 
-export function CardCanvas({ card, className, tilt }: { card: EarnedCard; className?: string; tilt?: boolean }) {
+/** The card shows the learner's current profile name (so renaming updates every card), falling back to the name it was issued with. */
+export const useHolder = () => useStore((s) => s.profile?.name)
+
+export function CardCanvas({ card: issued, className, tilt }: { card: EarnedCard; className?: string; tilt?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const name = useHolder()
+  const card = useMemo(() => ({ ...issued, holder: name || issued.holder }), [issued, name])
   useEffect(() => { let live = true; renderCard(ref.current!, card).catch(() => { if (live) console.warn('card render failed') }); return () => { live = false } }, [card])
   const onMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!tilt || e.pointerType === 'touch') return

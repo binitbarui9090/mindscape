@@ -485,3 +485,37 @@ button.hm-cell:hover { transform: scale(1.25); }
 .pf-cards canvas { box-shadow: 0 14px 40px -22px #000 !important; transition: transform .35s var(--ease); }
 .pf-cards a:hover canvas { transform: translateY(-4px); }
 @media (max-width: 640px) { .pf-cards { grid-template-columns: repeat(2, 1fr); gap: var(--s3); } }
+
+/* ---------- navigation: sliding active pill, search button, command palette, mobile "More" sheet ---------- */
+.nav-links { position: relative; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text) 5%, transparent); }
+.nav-links a { z-index: 1; border-radius: 999px; padding: .38rem .8rem; }
+.nav-links a::before { content: none !important; }
+.nav-links a[aria-current="page"] { font-weight: 560; }
+.nav-pill { position: absolute; left: 0; top: 3px; bottom: 3px; border-radius: 999px; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .14), 0 0 0 1px var(--line); transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s; z-index: 0; }
+.nav-search { display: inline-flex; align-items: center; gap: .5rem; height: 32px; padding: 0 .55rem 0 .7rem; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 4%, transparent); color: var(--text-3); font-size: .8125rem; cursor: pointer; transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
+.nav-search:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.nav-search kbd, .pal kbd { font: 500 .68rem/1 var(--font-body, inherit); padding: .22rem .38rem; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--text-3); }
+@media (max-width: 1099px) { .nav-search span, .nav-search kbd { display: none; } .nav-search { width: 34px; padding: 0; justify-content: center; } }
+.pal { display: grid; gap: var(--s3); }
+.pal ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 46dvh; overflow-y: auto; }
+.pal li { display: flex; align-items: center; gap: .8rem; padding: .6rem .7rem; border-radius: 12px; cursor: pointer; color: var(--text-2); }
+.pal li span { display: grid; } .pal li b { font-weight: 560; color: var(--text); } .pal li small { color: var(--text-3); font-size: .78rem; }
+.pal li[aria-selected="true"] { background: color-mix(in srgb, var(--iris) 12%, transparent); }
+.pal .pal-empty { cursor: default; color: var(--text-3); }
+.pal-hint { margin: 0; }
+.tabbar button { display: grid; place-items: center; align-content: center; gap: 2px; font-size: 11px; font-weight: 560; color: var(--text-3); min-height: 48px; background: none; border: 0; cursor: pointer; font-family: inherit; }
+.tabbar button.on { color: var(--text); font-weight: 700; } .tabbar button svg { width: 22px; height: 22px; }
+.msheet-back { position: fixed; inset: 0; z-index: 44; background: rgb(0 0 0 / .4); display: none; }
+.msheet { position: absolute; left: 10px; right: 10px; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 8px); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: var(--s4); display: grid; gap: var(--s4); box-shadow: 0 24px 60px -20px #000; animation: msheet-in .35s var(--ease); }
+.msheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.msheet-grid a { padding: .9rem .4rem; border-radius: 14px; background: var(--raised-2); text-align: center; font-size: .9rem; font-weight: 520; }
+.msheet-grid a[aria-current="page"] { background: color-mix(in srgb, var(--iris) 16%, transparent); color: var(--text); }
+.msheet-row { display: flex; gap: 8px; flex-wrap: wrap; }
+@keyframes msheet-in { from { opacity: 0; transform: translateY(14px); } }
+@media (max-width: 760px) { .msheet-back { display: block; } }
+html[data-motion="reduce"] .msheet { animation: none; }
+@media (max-width: 760px) { .nav .more, .nav .nav-search { display: none; } .nav .btn-ghost { display: none; } }
+/* icon-only buttons: the pill padding used to squeeze the icon to ~2px wide */
+.btn svg { flex: none; }
+.btn.btn-icon { padding: 0; width: 40px; justify-content: center; }
+.btn.btn-sm.btn-icon { width: 34px; }

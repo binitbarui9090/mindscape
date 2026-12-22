@@ -414,15 +414,19 @@ test('timeline travels sideways as you scroll down', async ({ page }) => {
   expect(t1).not.toBe(t0)
 })
 
-test('dark mode: the toggle switches theme, and the choice is remembered', async ({ page }) => {
+test('dark mode: the toggle switches theme, and the choice is remembered', async ({ page }, info) => {
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/')
   const html = page.locator('html')
+  const toggle = async (to: 'dark' | 'light') => {
+    if (info.project.name === 'mobile') await page.getByRole('button', { name: 'More' }).click() // on phones the toggle lives in the More sheet
+    await page.getByRole('button', { name: `Switch to ${to} mode` }).click()
+  }
   await expect(html).toHaveAttribute('data-theme', 'light')
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+  await toggle('dark')
   await expect(html).toHaveAttribute('data-theme', 'dark')
   await page.reload(); await expect(html).toHaveAttribute('data-theme', 'dark')
-  await page.getByRole('button', { name: 'Switch to light mode' }).click(); await expect(html).toHaveAttribute('data-theme', 'light')
+  await toggle('light'); await expect(html).toHaveAttribute('data-theme', 'light')
 })
 
 test('landing: hero search opens a concept from the question box', async ({ page }) => {
@@ -430,4 +434,35 @@ test('landing: hero search opens a concept from the question box', async ({ page
   const box = page.getByRole('combobox')
   await box.fill('black hole'); await expect(page.getByRole('option').first()).toBeVisible()
   await page.keyboard.press('Enter'); await expect(page).toHaveURL(/\/concept\//)
+})
+
+test('nav: ⌘K palette finds concepts and pages, the active pill follows the page, and mobile gets a More sheet', async ({ page }, info) => {
+  await page.goto('/timeline')
+  if (info.project.name === 'mobile') {
+    await page.getByRole('button', { name: 'More' }).click()
+    const sheet = page.getByRole('dialog', { name: 'More' }); await expect(sheet).toBeVisible()
+    await sheet.getByRole('link', { name: 'Journal' }).click(); await expect(page).toHaveURL(/\/journal/); await expect(page.locator('.msheet')).toHaveCount(0)
+    await page.getByRole('button', { name: 'More' }).click(); await page.getByRole('dialog', { name: 'More' }).getByRole('button', { name: /mode/ }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', /dark|light/)
+    return
+  }
+  await page.goto('/explore'); await expect(page.locator('.nav-pill')).toHaveCSS('opacity', '1') // the pill sits under the active link
+  await page.getByRole('button', { name: /Search \(press/ }).click()
+  const box = page.getByRole('combobox', { name: 'Search concepts and pages' }); await expect(box).toBeFocused()
+  await box.fill('black hol'); await expect(page.getByRole('option').first()).toContainText('Black Holes')
+  await page.keyboard.press('Enter'); await expect(page).toHaveURL(/\/concept\/black-holes/)
+  await page.keyboard.press('Control+k'); await page.getByRole('combobox', { name: 'Search concepts and pages' }).fill('cards')
+  await page.keyboard.press('Enter'); await expect(page).toHaveURL(/\/cards/)
+  await page.keyboard.press('/'); await expect(page.getByRole('dialog', { name: 'Search MINDSCAPE' })).toBeVisible(); await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
+test('cards: the name on a card follows the profile and can be added from the card page', async ({ page }) => {
+  await page.goto('/play/topic/dna'); await completeTopic(page, 'dna', 'all')
+  await page.goto('/cards'); await page.locator('a[href^="/cards/topic"]').first().click()
+  await expect(page.getByRole('img', { name: /earned by Curious Explorer/ })).toBeVisible()
+  await page.getByLabel('Your name on the card').fill('Ada'); await page.getByRole('button', { name: 'Put my name on it' }).click()
+  await expect(page.getByRole('img', { name: /earned by Ada/ })).toBeVisible()
+  await expect(page.getByText('Earned by Ada')).toBeVisible()
+  await expect(page.getByLabel('Your name on the card')).toHaveCount(0)
 })

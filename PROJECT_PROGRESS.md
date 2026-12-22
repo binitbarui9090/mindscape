@@ -66,3 +66,4 @@ See docs/ARCHITECTURE.md (2D canvas over Three.js; no Tailwind/Framer/GSAP; cust
 - Profile: GitHub-style learning heatmap (53 weeks, keyboard navigable, day detail with links) built by `activityByDay` from explored/quizzes/cards/journal/activeDays, plus the full card collection below it. Unit-tested in tests/engine.test.ts.
 
 - Public release: the film-frame Earth image and its `EarthSpin` component (unused since the landing page became hero-only) were removed because the image's licence could not be confirmed. DomainSlider/RecentArc/SpacePicture remain in the source but are not mounted.
+- Nav: segmented pill with a sliding active indicator, ⌘K / Ctrl+K / "/" command palette (concepts + pages), search button, and on phones a "More" bottom sheet (Timeline, Compare, Journal, Cards, Profile, Privacy, Search, Surprise me, theme). Icon-only buttons no longer collapse to 2px. Card holder name follows the profile name; the card page can add a name.
